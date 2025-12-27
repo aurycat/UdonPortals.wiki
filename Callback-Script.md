@@ -4,6 +4,8 @@ The [`callbackScript` field](Public-API-of-PortalBehaviour#callbackscript-udonbe
 
 Parameters are provided by updating variables on the callback script. (For Udon Graph compatibility.) Variables are set on the callback script immediately before the event is emitted.
 
+Although not directly parameters, the callback script can also read the [`destPosition`, `destRotation`, and `destVelocity` fields](https://github.com/aurycat/UdonPortals/wiki/Public-API-of-PortalBehaviour#destposition-destrotation-destvelocity-fields) of `sourcePortal` to know where the player or object will be moved to.
+
 Not all events or variables need to exist on the callback script; the callback script can just include the events and variables it cares about.
 
 Here is the list of events:
