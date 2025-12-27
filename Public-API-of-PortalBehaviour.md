@@ -37,7 +37,7 @@ A resolution of 1 means the portals will render at the same resolution as the pl
 
 ## `callbackScript` (`UdonBehaviour`) (field)
 
-An optional script to receive events when a player or object is teleported. See this page for more information on which events are sent.
+An optional script to receive events when a player or object is teleported. See [this page](Callback-Script) for more information on which events are sent.
 
 ## `momentumSnapping` (`bool`) (field)
 
