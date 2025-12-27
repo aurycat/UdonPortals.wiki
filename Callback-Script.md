@@ -39,3 +39,31 @@ Parameters:
 - `sourcePortal` (type `PortalBehaviour`): The portal which the object fell into.
 - `targetPortal` (type `PortalBehaviour`): The portal receiving the object (i.e. the portal which emits this event).
 - `teleportedObject` (type [`Rigidbody`](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Rigidbody.html)): The affected Rigidbody.
+
+# Examples
+
+U# example:
+```cs
+using UdonSharp;
+using UnityEngine;
+using VRC.SDKBase;
+using VRC.Udon;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.None)]
+public class MyPortalCallback : UdonSharpBehaviour
+{
+    [HideInInspector] public PortalBehaviour sourcePortal;
+    [HideInInspector] public PortalBehaviour targetPortal;
+    [HideInInspector] public Rigidbody teleportedObject;
+
+    public void _PortalWillTeleportObject()
+    {
+        Debug.Log($"The object {teleportedObject} fell through the portal {sourcePortal}");
+    }
+
+    public void _PortalWillReceivePlayer()
+    {
+        Debug.Log($"The local player portaled from {sourcePortal} to {targetPortal}");
+    }
+}
+```
