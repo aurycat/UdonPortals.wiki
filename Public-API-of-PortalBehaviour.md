@@ -17,7 +17,7 @@ The PortalBehaviour component must be disabled and reenabled for changes to this
 
 The Transform of the partner portal. Normally this is set to another PortalBehaviour object, but it could be anything. The "partner" doesn't actually have to be a working portal, it's just an arbitrary position in the world.
 
-If the partner is changed while the portal is active, immediately call [RefreshPartner](#refreshpartner-method).
+If the partner is changed while the portal is active, immediately call [RefreshPartner](#void-refreshpartner).
 
 Do not set this field to null; the portal script may crash.
 
@@ -67,7 +67,7 @@ Having a portal deactive whenever possible helps with performance, so if the pla
 
 Portal surface textures. In VR, both Left and Right textures are used. In Desktop, only the Left texture is used. These should be set to a dummy `RenderTexture` asset, unique for each portal. (Only needed because Udon can't instantiate/construct `RenderTexture`s at runtime!)
 
-You should not need to change these at runtime, but if you do for some reason, call [`RefreshTextures`](#refreshtextures-method) after changing them.
+You should not need to change these at runtime, but if you do for some reason, call [`RefreshTextures`](#void-refreshtextures) after changing them.
 
 Do not set these fields to null unless the portal is in PhysicsOnly mode.
 
@@ -145,7 +145,7 @@ For objects, the position, rotation, and velocity are that of the object's [`Rig
 
 ## `void SetMaterial(Material mat)`
 
-Call this method to change the material being used by the portal. If the material is changed on the renderer directly without calling this method, the textures won't update properly until the Portal is turned off and back on.
+Call this method to change the [`Material`](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Material.html) being used by the portal. If the material is changed on the renderer directly without calling this method, the textures won't update properly until the Portal is turned off and back on.
 
 Since this method takes a parameter, it cannot be called from Udon Graph.
 
