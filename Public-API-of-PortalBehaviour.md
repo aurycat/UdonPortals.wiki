@@ -133,7 +133,7 @@ If left unset, automatically gets set to a instance of [`portalCameraPrefab`](#p
 
 `destPosition` and `destVelocity` are [`Vector3`](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Vector3.html), `destRotation` is [`Quaternion`](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Quaternion.html).
 
-These are set immediately before sending the `_PortalWillTeleportPlayer` or `_PortalWillTeleportObject` events to the callback script. The callback script can read these variables to know where the player or object will be teleported to. The callback can also modify these variables to affect the teleport.
+These are set immediately before sending any [events to the callback script](Callback-Script). (For the "receive" events, these variables are only set on the `sourcePortal`.) The callback script can read these variables to know where the player or object will be teleported to. The callback can also modify these variables to affect the teleport.
 
 In VR, the position and rotation of players are of the AvatarRoot tracking data. In Desktop, they are of the Origin tracking data.
 
