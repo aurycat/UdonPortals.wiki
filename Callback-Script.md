@@ -58,12 +58,12 @@ public class MyPortalCallback : UdonSharpBehaviour
 
     public void _PortalWillTeleportObject()
     {
-        Debug.Log($"The object {teleportedObject} fell through the portal {sourcePortal}");
+        Debug.Log($"The object {teleportedObject} fell through the portal {sourcePortal} and will exit {sourcePortal.partner} with velocity {sourcePortal.destVelocity}.");
     }
 
     public void _PortalWillReceivePlayer()
     {
-        Debug.Log($"The local player portaled from {sourcePortal} to {targetPortal}");
+        Debug.Log($"The local player is portaling from {sourcePortal} to {targetPortal}. The player will end up at {sourcePortal.destPosition}.");
     }
 }
 ```
