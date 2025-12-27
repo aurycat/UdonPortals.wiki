@@ -74,4 +74,4 @@ public class MyPortalCallback : UdonSharpBehaviour
 
 Equivalent functionality to the U# example above.
 
-<img width="1353" height="1497" alt="image" src="https://github.com/user-attachments/assets/b6857d71-6fbd-4236-9d2d-1acf25ee49db" />
+<img width="676" height="748" alt="image" src="https://github.com/user-attachments/assets/b6857d71-6fbd-4236-9d2d-1acf25ee49db" />
