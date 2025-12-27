@@ -1,6 +1,6 @@
 # Callback Events
 
-The [`callbackScript` field](Public-API-of-PortalBehaviour#callbackscript-udonbehaviour-field) on an UdonBehaviour is an optional script to receive events when a player or object is teleported.
+The [`callbackScript` field](Public-API-of-PortalBehaviour#callbackscript-udonbehaviour-field) on an UdonBehaviour is an optional script to receive events when the local player or an object is teleported.
 
 Parameters are provided by updating variables on the callback script. (For Udon Graph compatibility.) Variables are set on the callback script immediately before the event is emitted.
 
