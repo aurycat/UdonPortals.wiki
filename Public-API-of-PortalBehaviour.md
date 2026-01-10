@@ -4,11 +4,11 @@ All fields/properties can be changed at any time, even while the portal is activ
 
 ## `operatingMode` (`PortalBehaviourMode`) (field)
 
-* VisualsAndPhysics
+* **VisualsAndPhysics**
   * Default behavior. You can look through and walk through the portal.
-* VisualsOnly
+* **VisualsOnly**
   * You can look through the portal, but it does not do any physics/teleporting to players or objects that pass through it. Use this if your portal is only for looks and cannot be passed through (e.g. a window).
-* PhysicsOnly
+* **PhysicsOnly**
   * The portal has the same teleporting behavior but does not show any image or render anything or even create a camera. If all you want is the physics/teleporting effect of the portal but not the visuals, use this to save performance by not calculating camera stuff.
 
 The PortalBehaviour component must be disabled and reenabled for changes to this field to take effect at runtime.
@@ -17,9 +17,7 @@ The PortalBehaviour component must be disabled and reenabled for changes to this
 
 The Transform of the partner portal. Normally this is set to another PortalBehaviour object, but it could be anything. The "partner" doesn't actually have to be a working portal, it's just an arbitrary position in the world.
 
-If the partner is changed while the portal is active, immediately call [RefreshPartner](#void-refreshpartner).
-
-Do not set this field to null; the portal script may crash.
+This field can be changed at any time. Do not set this field to null.
 
 ## `layerMask` ([`LayerMask`](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/LayerMask.html)) (property)
 
@@ -56,6 +54,8 @@ If a portal is on a wall, like a door, this setting can be turned off because it
 When enabled, the partner portal/GameObject is automatically activated when the player is teleported to it.
 
 For best performance, portal GameObjects should be inactive when the player can't see them (e.g. via trigger colliders). However, teleporting to an inactive portal can cause flicker for 1 frame before the trigger detects the player. Immediately activating the portal on teleport via this setting can help.
+
+Enabling this setting also enables automatic "partner preloading". When a portal with this setting first becomes active, it will also activate and then immediately deactivate the GameObject of the partner portal. This causes Unity to load in the partner portal's GameObject, which prevents flicker the first time passing through this portal to the partner. Preloading only works if the partner portal is not parented under an inactive GameObject at the time the preloading occurs. If automatic partner preloading causes problems for your project, it can be disabled globally by adding the entry `UDONPORTALS_DISABLE_PARTNER_PRELOAD` to the list in `Project Settings > Player > Scripting Define Symbols`. After adding the entry, click Apply, wait for Unity to reload scripts, and then in the VRChat SDK menu, click `Utilities > Re-compile All Program Sources` to cause U# to recompile. Even if automatic partner preloading is disabled, you can still manually call [`Preload`](#void-preload) on a PortalBehaviour to cause it to preload.
 
 ## `deactivateSelfOnTeleport` (`bool`) (field)
 
@@ -153,6 +153,6 @@ Since this method takes a parameter, it cannot be called from Udon Graph.
 
 This method must be called immediately after the [`viewTexL` or `viewTexR`](#viewtexl-viewtexr-rendertexture-field) properties are changed while the portal is active. It is harmless, but not necessary, to call this method while the portal is inactive.
 
-## `void RefreshPartner()`
+## `void Preload()`
 
-This method must be called immediately after the [`partner`](#partner-transform-field) field is changed while the portal is active. It is harmless, but not necessary, to call this method while the portal is inactive.
+Causes the portal's GameObject to activate and then immediately deactivate. This causes Unity to load in the portal's GameObject, which prevents flicker the first time passing through from another portal to this portal. Preloading only works if the partner portal is not parented under an inactive GameObject at the time `Preload` is called. This function only has an effect the first time it is called, and only if the portal has never been activated previously, since preloading only needs to be done once.
