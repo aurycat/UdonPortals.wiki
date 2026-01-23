@@ -155,4 +155,4 @@ This method must be called immediately after the [`viewTexL` or `viewTexR`](#vie
 
 ## `void Preload()`
 
-Causes the portal's GameObject to activate and then immediately deactivate. This causes Unity to load in the portal's GameObject, which prevents flicker the first time passing through from another portal to this portal. Preloading only works if the partner portal is not parented under an inactive GameObject at the time `Preload` is called. This function only has an effect the first time it is called, and only if the portal has never been activated previously, since preloading only needs to be done once.
+Causes the portal's GameObject to activate and then immediately deactivate. This causes Unity to load in the portal's GameObject, which prevents flicker the first time passing through from another portal to this portal. Preloading only works if the portal is not parented under an inactive GameObject at the time `Preload` is called. This function only has an effect the first time it is called, and only if the portal has never been activated previously, since preloading only needs to be done once.
