@@ -65,11 +65,11 @@ Having a portal deactive whenever possible helps with performance, so if the pla
 
 ## `viewTexL`, `viewTexR` ([`RenderTexture`](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/RenderTexture.html)) (field)
 
-Portal surface textures. In VR, both Left and Right textures are used. In Desktop, only the Left texture is used. These should be set to a dummy `RenderTexture` asset, unique for each portal. (Only needed because Udon can't instantiate/construct `RenderTexture`s at runtime!)
+Portal surface textures. In VR, both Left and Right textures are used. In Desktop, only the Left texture is used.
+
+As of UdonPortals v2.1, the textures are automatically generated at runtime when the portal is first activated. You should leave the fields blank in the inspector unless you have a particular need to use custom Render Textures (e.g. you want a specific color or depth buffer format). If `viewTexR` is left blank, it will be automatically generated using the same properties as `viewTexL`. `viewTexR` is only generated when in VR.
 
 You should not need to change these at runtime, but if you do for some reason, call [`RefreshTextures`](#void-refreshtextures) after changing them.
-
-Do not set these fields to null unless the portal is in PhysicsOnly mode.
 
 ## `teleportPlaneOffset` (float) (field)
 
@@ -91,9 +91,9 @@ Normally portals use an "oblique projection matrix" to solve a problem known as 
 
 tl;dw when rendering the virtual portal camera, the entire world behind the plane of the portal is clipped. Since this plane isn't necessarily parallel to the view plane of the camera, an "oblique near clipping plane" is used.
 
-One downside of using an oblique near clipping plane is it screws with depth-buffer based effects when viewed through the portal. For example, caustics in water shaders won't work (I believe it is resolvable by modifying the water shader to account for the oblique projection, but I don't know how.)
+One downside of using an oblique near clipping plane is it breaks depth-buffer based effects when viewed through the portal. For example, caustics in water shaders won't work (I believe it is resolvable by modifying the water shader to account for the oblique projection, but I don't know how.)
 
-If your scene uses depth-buffer-based effects, _and you avoid the Banana Juice issue by making sure there's nothing is ever behind your portal_ you may try disabling this setting.
+If your scene uses depth-buffer-based effects, _and you avoid Banana Juice by making sure nothing is ever behind your portal_ you may try disabling this setting.
 
 ## `obliqueClipPlaneOffset` (float) (field)
 
@@ -112,6 +112,8 @@ This value is the distance of the portal camera from the clipping plane at which
 If this value is too large, stuff behind the partner portal will pop into view when you get close to the portal. If this value is too small, you'll see weird zfighting artifacts through the portal after you walk through it a few times. 5cm has seemed to work as a good default, but you may need to adjust. This value should never be negative.
 
 ## `manualStereoSeparation` (float) (field)
+
+*Add UDONPORTALS_MANUAL_SS to Project Settings > Player > Scripting Define Symbols to enable `manualStereoSeparation`. Make sure to change both the "Windows / Mac / Linux" tab and the "Android" tab.*
 
 If set to a value > 0, this overrides the stereo separation of the VR portal camera with a custom value. This is essentially only useful for demonstrating the effect of stereo separation on VR rendering.
 
