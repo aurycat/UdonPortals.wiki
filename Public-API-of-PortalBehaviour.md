@@ -55,13 +55,19 @@ When enabled, the partner portal/GameObject is automatically activated when the 
 
 For best performance, portal GameObjects should be inactive when the player can't see them (e.g. via trigger colliders). However, teleporting to an inactive portal can cause flicker for 1 frame before the trigger detects the player. Immediately activating the portal on teleport via this setting can help.
 
-Enabling this setting also enables automatic "partner preloading". When a portal with this setting first becomes active, it will also activate and then immediately deactivate the GameObject of the partner portal. This causes Unity to load in the partner portal's GameObject, which prevents flicker the first time passing through this portal to the partner. Preloading only works if the partner portal is not parented under an inactive GameObject at the time the preloading occurs. If automatic partner preloading causes problems for your project, it can be disabled globally by adding the entry `UDONPORTALS_DISABLE_PARTNER_PRELOAD` to the list in `Project Settings > Player > Scripting Define Symbols`. After adding the entry, click Apply, wait for Unity to reload scripts, and then in the VRChat SDK menu, click `Utilities > Re-compile All Program Sources` to cause U# to recompile. Even if automatic partner preloading is disabled, you can still manually call [`Preload`](#void-preload) on a PortalBehaviour to cause it to preload.
+Enabling this setting also enables automatic "partner preloading". When a portal with this setting first becomes active, it will also activate and then immediately deactivate the GameObject of the partner portal. This causes Unity to load in the partner portal's GameObject, which prevents flicker the first time passing through this portal to the partner. Preloading only works if the partner portal is not parented under an inactive GameObject at the time the preloading occurs.
+
+If automatic partner preloading causes problems for your project, it can be disabled globally by adding the entry `UDONPORTALS_DISABLE_PARTNER_PRELOAD` to the list in `Project Settings > Player > Scripting Define Symbols`. Make sure to change both the "Windows / Mac / Linux" tab and the "Android" tab. After adding the entry, click Apply, wait for Unity to reload scripts, and then in the VRChat SDK menu, click `Utilities > Re-compile All Program Sources` to force U# to recompile. Even if automatic partner preloading is disabled, you can still manually call [`Preload`](#void-preload) on a PortalBehaviour to cause it to preload.
 
 ## `deactivateSelfOnTeleport` (`bool`) (field)
 
 When enabled, this portal will be deactivated after the player passes through it.
 
 Having a portal deactive whenever possible helps with performance, so if the player can no longer see this portal after passing through, consider using this setting to disable it automatically.
+
+***
+
+# Advanced public fields and properties of PortalBehaviour
 
 ## `viewTexL`, `viewTexR` ([`RenderTexture`](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/RenderTexture.html)) (field)
 
@@ -113,9 +119,9 @@ If this value is too large, stuff behind the partner portal will pop into view w
 
 ## `manualStereoSeparation` (float) (field)
 
-*Add UDONPORTALS_MANUAL_SS to Project Settings > Player > Scripting Define Symbols to enable `manualStereoSeparation`. Make sure to change both the "Windows / Mac / Linux" tab and the "Android" tab.*
-
 If set to a value > 0, this overrides the stereo separation of the VR portal camera with a custom value. This is essentially only useful for demonstrating the effect of stereo separation on VR rendering.
+
+*This field has no effect by default.* Add `UDONPORTALS_MANUAL_SS` to the list in `Project Settings > Player > Scripting Define Symbols` to enable this field. Make sure to change both the "Windows / Mac / Linux" tab and the "Android" tab. After adding the entry, click Apply, wait for Unity to reload scripts, and then in the VRChat SDK menu, click `Utilities > Re-compile All Program Sources` to force U# to recompile.
 
 ## `portalCameraPrefab` ([`GameObject`](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/GameObject.html)) (field)
 
