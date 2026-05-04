@@ -151,11 +151,18 @@ For objects, the position, rotation, and velocity are that of the object's [`Rig
 
 # Public methods of PortalBehaviour
 
-## `void SetMaterial(Material mat)`
+## `void SetMaterial(Material mat, PortalBehaviourMaterialMode mode)`
 
-Call this method to change the [`Material`](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Material.html) being used by the portal. If the material is changed on the renderer directly without calling this method, the textures won't update properly until the Portal is turned off and back on.
+Call this to change the [`Material`](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Material.html) being used by the portal.
 
-Since this method takes a parameter, it cannot be called from Udon Graph.
+If you directly change the material on the [`Renderer`](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Renderer.html) without calling this function, the material will not get updated properly. So always call this function instead of changing the Renderer.
+
+There are a few modes:
+* `ApplyInstantiated` (default) - This mode applies an instatiated (copied) material to the Portal's renderer, which allows you to apply the same material to multiple portals without issues, since very portal must have a unique material.
+* `ApplyDirect` - Just apply the material as-is to the renderer. You're in charge of making sure portals have unique materials. Can be used to have the portal render on an additional object.
+* `DontApply` - Don't apply the material to the renderer at all. The material will still have its properties updated for rendering the portal, so this mode can be used if you want to make the portal render on a separate object instead of the portal's own Renderer.
+
+Since this method takes parameters, it cannot be called from Udon Graph.
 
 ## `void RefreshTextures()`
 
