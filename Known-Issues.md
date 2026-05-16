@@ -1,3 +1,5 @@
+- Looking at portals through the Handheld or Drone Camera will usually look very broken. Unfortunately, right now this is unfixable due to this VRChat bug: https://feedback.vrchat.com/bug-reports/p/vrccamerasettings-fov-wrong-for-photo-camera .
+- Looking at portals through an Avatar's camera will also look broken. It is not fixable because the [VRCCameraSettings API](https://creators.vrchat.com/worlds/udon/vrc-graphics/vrc-camera-settings/) does not provide a way for Udon to get information about an Avatar camera.
 - Recursive rendering is not supported. I have no plans to attempt to implement it right now (even though it would be really cool).
 - Can encounter minor visual and teleporting issues when using Holoport locomotion.
-- Rare case where travelling through portals isn't completely visually seamless for some players. The cause is unknown -- see [Pull #3](https://github.com/aurycat/UdonPortals/pull/3).
+- Rare case where traveling through portals isn't completely visually seamless for some players. The cause is unknown -- see [Pull #3](https://github.com/aurycat/UdonPortals/pull/3).
