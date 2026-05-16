@@ -8,3 +8,7 @@
 ## Scripting information
 * [Public API of PortalBehaviour](Public-API-of-PortalBehaviour)
 * [Callback Script](Callback-Script)
+
+## Known Issues
+
+* [Known Issues](Known-Issues)
