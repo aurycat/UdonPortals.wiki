@@ -1,0 +1,3 @@
+- Recursive rendering is not supported. I have no plans to attempt to implement it right now (even though it would be really cool).
+- Can encounter minor visual and teleporting issues when using Holoport locomotion.
+- Rare case where travelling through portals isn't completely visually seamless for some players. The cause is unknown -- see [Pull #3](https://github.com/aurycat/UdonPortals/pull/3).
