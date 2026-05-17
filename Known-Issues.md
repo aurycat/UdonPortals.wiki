@@ -3,4 +3,3 @@
 - Looking at portals in 3rd Person Desktop View is also broken due to [this VRChat bug (Canny link)](https://feedback.vrchat.com/third-person-view/p/vrccamerasettingsgetcurrentcamera-returns-null-in-third-person). Even with this bug fixed, I recommend disabling 3rd Person Desktop View because it will make walking through portals more seamless. Disabling 3rd Person Desktop View can be done through your world's settings on the VRChat website.
 - Recursive rendering is not supported. I have no plans to attempt to implement it right now (even though it would be really cool).
 - Can encounter minor visual and teleporting issues when using Holoport locomotion.
-- Rare case where traveling through portals isn't completely visually seamless for some players. The cause is unknown -- see [Pull #3](https://github.com/aurycat/UdonPortals/pull/3).
